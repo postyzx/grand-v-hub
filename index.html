@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GRAND-V-MOBILE — Standalone GTA V Legacy community & optimization hub featuring Mesa Turnip driver matrices, interactive settings.xml FPS preset builder, live Discord telemetry, and release changelog.">
+  <meta property="og:title" content="GRAND-V-MOBILE // GTA V Legacy Community & Optimization Portal">
+  <meta property="og:description" content="Curated Adreno/Mali GPU driver matrix, interactive FPS settings.xml generator, release changelog timeline, and live Discord community (discord.gg/cshwsKpP5).">
+  <meta property="og:type" content="website">
+  <title>GRAND-V-MOBILE // GTA V Legacy Community &amp; Optimization Hub — POSTYZX</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040806'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%2334d399' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2334d399'%3EGV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="pill">
+          <span class="dot"></span>
+          <span id="live-counts">5,600+ MEMBERS • 150+ ONLINE</span>
+        </div>
+        <h1>GRAND-V-MOBILE</h1>
+        <p>Official GTA V Legacy optimization portal — verified Mesa Turnip &amp; Vulkan driver matrices, tuned <code>settings.xml</code> frame-pacing presets, release telemetry, and live technical community curated by POSTYZX.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="https://discord.gg/cshwsKpP5" target="_blank" rel="noopener noreferrer" class="cta">JOIN DISCORD (cshwsKpP5) ↗</a>
+        <button type="button" class="sub-cta" id="btn-copy-invite">COPY INVITE LINK</button>
+      </div>
+    </header>
+
+    <section class="stats-strip" aria-label="Portal telemetry summary">
+      <div class="stat">
+        <span class="k">LATEST RELEASE</span>
+        <strong class="v emerald">v2.5.0 LTS</strong>
+      </div>
+      <div class="stat">
+        <span class="k">VERIFIED DRIVERS</span>
+        <strong class="v cyan" id="stat-drivers">6 BUILDS</strong>
+      </div>
+      <div class="stat">
+        <span class="k">TARGET PROFILES</span>
+        <strong class="v">30 / 45 / 60 FPS</strong>
+      </div>
+      <div class="stat">
+        <span class="k">GPU SUPPORT</span>
+        <strong class="v">ADRENO 6xx–7xx • MALI</strong>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>DRIVER &amp; BUILD MATRIX</h2>
+          <div class="filters" role="group" aria-label="Filter drivers by GPU family">
+            <button type="button" class="fbtn active" data-gpu="all">ALL</button>
+            <button type="button" class="fbtn" data-gpu="adreno">ADRENO</button>
+            <button type="button" class="fbtn" data-gpu="mali">MALI</button>
+            <button type="button" class="fbtn" data-gpu="universal">UNIVERSAL</button>
+          </div>
+        </div>
+        <input type="text" id="driver-search" class="search-input" placeholder="Filter by package, GPU (e.g. Adreno 7xx, Turnip, DXVK)..." aria-label="Search driver packages">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PACKAGE</th>
+                <th>TARGET</th>
+                <th>OPTIMIZATION NOTES</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="driver-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>FPS CONFIG PRESET BUILDER</h2>
+          <span class="tag-cyan">AUTO-TUNE XML</span>
+        </div>
+
+        <label class="field-label" for="tier-select">DEVICE PERFORMANCE TIER</label>
+        <select id="tier-select" aria-label="Select device performance tier">
+          <option value="flagship">Snapdragon 8 Gen 2 / 3 (12GB+ RAM — 60 FPS)</option>
+          <option value="mid">Snapdragon 870 / 7+ Gen 2 (8GB RAM — 45 FPS)</option>
+          <option value="lite">Mid-Range / Mali GPU (6–8GB RAM — 30 FPS Stable)</option>
+        </select>
+
+        <div class="toggle-grid" aria-label="Optional config optimizations">
+          <label class="toggle-opt"><input type="checkbox" id="opt-dxvk" checked> DXVK Async Cache</label>
+          <label class="toggle-opt"><input type="checkbox" id="opt-grass" checked> Strip Heavy Grass</label>
+          <label class="toggle-opt"><input type="checkbox" id="opt-pacing"> Thermal Frame Lock</label>
+        </div>
+
+        <pre id="cfg-preview" aria-label="Generated settings.xml snippet"></pre>
+
+        <div class="btn-row">
+          <button type="button" class="copy-btn grow" id="btn-copy-cfg">COPY SETTINGS.XML SNIPPET</button>
+          <button type="button" class="copy-btn secondary" id="btn-download-cfg">DOWNLOAD .XML</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- RELEASE CHANGELOG TIMELINE CARD -->
+    <section class="card changelog-card" aria-label="Release changelog timeline">
+      <div class="card-head">
+        <div>
+          <h2>RELEASE CHANGELOG TIMELINE</h2>
+          <p class="card-sub">Verified driver drops, frame-pacing config packs, and core hub milestones.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter changelog releases">
+          <button type="button" class="cbtn active" data-cat="all">ALL</button>
+          <button type="button" class="cbtn" data-cat="drivers">DRIVERS</button>
+          <button type="button" class="cbtn" data-cat="configs">CONFIGS</button>
+          <button type="button" class="cbtn" data-cat="core">CORE</button>
+        </div>
+      </div>
+
+      <ol class="timeline" id="changelog-timeline"></ol>
+    </section>
+
+    <footer class="foot">
+      <span>GRAND-V-MOBILE • COMMUNITY OPTIMIZATION HUB • MIT LICENSE</span>
+      <div class="foot-links">
+        <a href="https://discord.gg/cshwsKpP5" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+        <a href="https://github.com/harmfuldz-netizen/grand-v-hub" target="_blank" rel="noopener noreferrer">GITHUB REPO ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
