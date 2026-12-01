@@ -2,7 +2,7 @@
 
 **Standalone Grand-V-Mobile GTA V Legacy Community & Optimization Portal (`discord.gg/cshwsKpP5`).**
 
-> **Live Demo:** https://harmfuldz-netizen.github.io/grand-v-hub/
+> **Live Demo:** https://postyzx.github.io/grand-v-hub/
 
 GRAND-V-HUB is a lightweight, zero-dependency product and community portal for mobile GTA V Legacy performance tuning — bringing together curated Mesa Turnip & Vulkan GPU driver builds, an interactive `settings.xml` FPS preset generator, live Discord community telemetry, and a filterable release changelog timeline.
 
@@ -29,7 +29,7 @@ Pure HTML5, CSS3, and ES6 JavaScript — zero build steps, ready for instant Git
 ## Run Locally
 
 ```bash
-git clone https://github.com/harmfuldz-netizen/grand-v-hub.git
+git clone https://github.com/postyzx/grand-v-hub.git
 cd grand-v-hub
 
 python -m http.server 8080
@@ -40,4 +40,4 @@ Open `http://localhost:8080` in your browser.
 
 ## License
 
-MIT © 2026 POSTYZX (`harmfuldz-netizen`) — see [LICENSE](./LICENSE).
+MIT © 2026 POSTYZX (`postyzx`) — see [LICENSE](./LICENSE).
